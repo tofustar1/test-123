@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Document</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    .person {
+      display: inline-block;
+      margin: 10px;
+      border: 1px solid #eee;
+      box-shadow: 0 2px 2px #ccc;
+      width: 200px;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script type="text/babel">
+  const container = document.getElementById('app');
+
+  const Person = ({ name, age, photo }) => {
+    const random = Math.floor(Math.random() * 101);
+
+    return (
+      <div className="person">
+        <img style={{ width: 200 }} src={photo} alt={'Photo ' + name}/>
+        <h1>{name}</h1>
+        <p>Age: {age}</p>
+        <p>Random: {random}</p>
+      </div>
+    )
+
+    // return React.createElement('div', { className: 'person' },
+    //   React.createElement('h1', null, props.name),
+    //   React.createElement('p', null, props.age)
+    // );
+  };
+
+  const People = (
+    <div>
+      <Person name={'John'} age={18} photo={'https://ucarecdn.com/ed89c0ac-cb7a-4b24-a64b-cbfc95b31d28/-/crop/820x821/268,0/-/preview/-/progressive/yes/-/format/auto/'}/>
+      <Person name={'Jane'} age={25} photo={'https://static.wikia.nocookie.net/masseffectfanfiction/images/7/7a/John_Shepard_%28ME3%29.png'}/>
+    </div>
+  );
+
+  // ReactDOM.createRoot(container).render(<Person name="John" age={18}/>);
+  // ReactDOM.createRoot(secondContainer).render(<Person name="Jane" age={30}/>);
+
+  // ReactDOM.render(people, container);
+  ReactDOM.createRoot(container).render(People);
+</script>
+
+</body>
+</html>
